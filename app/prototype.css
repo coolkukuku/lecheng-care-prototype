@@ -1,0 +1,832 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-num: "Barlow", "DIN Alternate", "Noto Sans SC", sans-serif;
+  --shadow-navigation-inset: inset 0 1px 0 var(--card), inset 0 -1px 2px color-mix(in oklch, var(--primary) 8%, transparent);
+  --shadow-assistant: 0 -12px 48px color-mix(in oklch, var(--ink) 12%, transparent);
+  --shadow-portal-arrow: 0 2px 6px color-mix(in oklch, var(--primary) 8%, transparent);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-brand: var(--brand);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-teal-light: var(--teal-light);
+  --color-teal-dark: var(--teal-dark);
+  --color-teal-soft: var(--teal-soft);
+  --color-brand: var(--brand);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-pink-accent: var(--pink-accent);
+  --color-pink-soft: var(--pink-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-ink: var(--ink);
+  --color-portal-teal: var(--portal-teal);
+  --color-portal-cream: var(--portal-cream);
+  --color-portal-lavender: var(--portal-lavender);
+  --color-portal-sage: var(--portal-sage);
+}
+
+:root {
+  --radius: 1.125rem;
+  --background: oklch(0.985 0.004 240);
+  --foreground: oklch(0.28 0.03 250);
+  --ink: oklch(0.24 0.03 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.03 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.03 250);
+  --brand: oklch(0.68 0.13 232);
+  --primary: oklch(0.56 0.13 240);
+  --primary-foreground: oklch(0.995 0.002 240);
+  --teal-light: oklch(0.78 0.09 225);
+  --teal-dark: oklch(0.42 0.1 245);
+  --teal-soft: oklch(0.95 0.03 230);
+  --lavender: oklch(0.54 0.045 245);
+  --lavender-soft: oklch(0.95 0.014 245);
+  --pink-accent: oklch(0.66 0.112 45);
+  --pink-soft: oklch(0.972 0.024 55);
+  --warning: oklch(0.68 0.132 62);
+  --warning-soft: oklch(0.972 0.036 72);
+  --success: oklch(0.57 0.1 162);
+  --success-soft: oklch(0.955 0.03 162);
+  --danger-soft: oklch(0.972 0.026 22);
+  --portal-teal: oklch(0.956 0.026 188);
+  --portal-cream: oklch(0.968 0.032 76);
+  --portal-lavender: oklch(0.956 0.024 252);
+  --portal-sage: oklch(0.956 0.022 162);
+  --secondary: oklch(0.96 0.01 240);
+  --secondary-foreground: oklch(0.42 0.1 245);
+  --muted: oklch(0.965 0.006 240);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.95 0.025 230);
+  --accent-foreground: oklch(0.42 0.1 245);
+  --destructive: oklch(0.57 0.155 22);
+  --destructive-foreground: oklch(0.995 0.002 95);
+  --border: oklch(0.93 0.008 240);
+  --input: oklch(0.93 0.008 240);
+  --ring: var(--brand);
+  --chart-1: var(--brand);
+  --chart-2: oklch(0.66 0.112 45);
+  --chart-3: oklch(0.59 0.078 235);
+  --chart-4: oklch(0.68 0.132 62);
+  --chart-5: oklch(0.57 0.1 162);
+  --sidebar: oklch(0.992 0.006 95);
+  --sidebar-foreground: oklch(0.24 0.03 250);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: oklch(0.998 0.002 95);
+  --sidebar-accent: var(--teal-soft);
+  --sidebar-accent-foreground: var(--teal-dark);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--brand);
+}
+
+.assistant-sheet {
+  box-shadow: var(--shadow-assistant);
+}
+
+.dark {
+  color-scheme: dark;
+  --brand: oklch(0.7809 0.1011 194.48);
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.bg-teal-hero {
+  background: var(--primary);
+}
+
+.bg-home-transition {
+  background: linear-gradient(
+    180deg,
+    var(--brand) 0%,
+    color-mix(in oklch, var(--brand) 88%, var(--background)) 22%,
+    color-mix(in oklch, var(--brand) 62%, var(--background)) 45%,
+    color-mix(in oklch, var(--brand) 32%, var(--background)) 68%,
+    color-mix(in oklch, var(--brand) 10%, var(--background)) 86%,
+    var(--background) 100%
+  );
+}
+
+.bg-status-sage {
+  background-color: var(--background);
+}
+
+.bg-lavender-hero {
+  background: var(--background);
+}
+
+.bg-splash-life {
+  background-image:
+    linear-gradient(180deg, rgb(17 27 24 / 5%) 0%, rgb(17 27 24 / 5%) 28%, rgb(13 24 22 / 20%) 58%, rgb(9 19 18 / 54%) 100%),
+    url("/images/lecheng-splash.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.splash-wordmark {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  text-align: center;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 24%);
+}
+
+.splash-wordmark-en {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.splash-wordmark-en sup {
+  margin-left: 2px;
+  font-size: 0.58em;
+  vertical-align: top;
+}
+
+.splash-wordmark-rule {
+  width: 30px;
+  height: 1px;
+  margin: 12px 0 10px;
+  background: rgb(255 255 255 / 76%);
+}
+
+.splash-wordmark-cn {
+  font-size: clamp(30px, 9vw, 38px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-indent: 0.14em;
+}
+
+.splash-enter {
+  animation: splash-prompt 2.4s ease-in-out infinite;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 38%);
+}
+
+@keyframes splash-prompt {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-enter { animation: none; }
+}
+
+.bg-portal-status {
+  background-color: var(--background);
+}
+
+.bg-portal-canvas {
+  background: var(--background);
+}
+
+.portal-home-hero {
+  background-image:
+    linear-gradient(180deg, oklch(0.2 0.02 245 / 0.38) 0%, oklch(0.2 0.02 245 / 0.08) 38%, oklch(0.2 0.02 245 / 0.76) 100%),
+    url("/images/lecheng-home-hero.png");
+  background-position: center 54%;
+  background-size: cover;
+}
+
+.portal-home-panel {
+  border-radius: 30px 30px 0 0;
+  background: var(--background);
+  box-shadow: 0 -18px 38px -24px oklch(0.24 0.04 245 / 0.16);
+}
+
+.portal-home-profile {
+  border: 1px solid color-mix(in oklch, var(--primary) 18%, transparent);
+  background: color-mix(in oklch, var(--card) 78%, transparent);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.portal-card-title {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.portal-card {
+  border: 0;
+  border-radius: 26px;
+  box-shadow: 0 12px 28px -18px oklch(0.24 0.035 245 / 0.22);
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.portal-card:hover {
+  box-shadow: 0 18px 34px -18px oklch(0.24 0.035 245 / 0.3);
+}
+
+.portal-shortcut-card {
+  border: 1px solid color-mix(in oklch, var(--primary) 18%, var(--border));
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 12px 28px -18px oklch(0.24 0.035 245 / 0.28);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.portal-shortcut-card:hover {
+  background: color-mix(in oklch, var(--teal-soft) 34%, var(--card));
+  box-shadow: 0 16px 32px -18px oklch(0.24 0.035 245 / 0.34);
+}
+
+.portal-shortcut-card .portal-card-title {
+  color: var(--ink);
+}
+
+.portal-feature-card {
+  border-radius: 24px;
+  background: oklch(0.32 0.045 245);
+  box-shadow: 0 18px 36px -20px oklch(0.24 0.05 245 / 0.45);
+}
+
+.portal-feature-scrim {
+  background:
+    linear-gradient(90deg, oklch(0.27 0.045 245 / 0.94) 0%, oklch(0.27 0.045 245 / 0.72) 42%, oklch(0.27 0.045 245 / 0.08) 78%),
+    linear-gradient(0deg, oklch(0.22 0.04 245 / 0.4) 0%, transparent 55%);
+}
+
+.portal-feature-arrow {
+  border: 1px solid oklch(0.97 0.02 96 / 0.45);
+  background: oklch(0.97 0.02 96 / 0.12);
+  color: oklch(0.98 0.015 96);
+  backdrop-filter: blur(6px);
+}
+
+.portal-contact-card {
+  background: linear-gradient(125deg, oklch(0.42 0.055 245) 0%, oklch(0.5 0.065 245) 100%);
+  box-shadow: 0 18px 36px -18px oklch(0.24 0.065 245 / 0.32);
+}
+
+.portal-contact-icon {
+  background: oklch(0.9 0.045 100 / 0.16);
+  color: oklch(0.97 0.035 92);
+}
+
+.portal-contact-arrow {
+  border: 1px solid oklch(0.9 0.06 100 / 0.38);
+  background: oklch(0.9 0.06 100 / 0.14);
+  color: oklch(0.97 0.025 92);
+}
+
+.lecheng-resource-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 172px;
+  padding: 18px 20px 20px;
+  border: 1px solid transparent;
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.42),
+    0 16px 34px -24px oklch(0.22 0.035 65 / 0.38);
+}
+
+.lecheng-resource-card::after {
+  position: absolute;
+  z-index: -1;
+  top: 30px;
+  right: -68px;
+  width: 176px;
+  height: 176px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px currentColor, 0 0 0 46px currentColor;
+  content: "";
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+.lecheng-resource-card--compact {
+  min-height: 204px;
+  padding: 14px 13px 16px;
+  border-radius: 22px;
+}
+
+.lecheng-resource-card--compact .lecheng-resource-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.lecheng-resource-card--compact .lecheng-resource-eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.lecheng-resource-card--compact .lecheng-resource-metric {
+  font-size: clamp(2.1rem, 10vw, 2.8rem);
+}
+
+.lecheng-resource-card--compact .lecheng-resource-unit {
+  font-size: 17px;
+}
+
+.lecheng-resource-card--sand {
+  background: linear-gradient(142deg, oklch(0.99 0.022 88) 0%, oklch(0.95 0.045 77) 100%);
+  border-color: oklch(0.87 0.035 78 / 0.85);
+  color: oklch(0.29 0.03 62);
+}
+
+.lecheng-resource-card--forest {
+  background: linear-gradient(135deg, oklch(0.29 0.042 245) 0%, oklch(0.19 0.03 245) 100%);
+  border-color: oklch(0.58 0.05 245 / 0.45);
+  color: oklch(0.96 0.018 88);
+}
+
+.lecheng-resource-eyebrow {
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.65;
+}
+
+.lecheng-resource-icon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.78;
+}
+
+.lecheng-resource-card--sand .lecheng-resource-icon {
+  background: oklch(0.88 0.06 78 / 0.68);
+  color: oklch(0.42 0.08 62);
+}
+
+.lecheng-resource-card--forest .lecheng-resource-icon {
+  background: oklch(0.82 0.08 82 / 0.12);
+  color: oklch(0.88 0.06 84);
+}
+
+.lecheng-resource-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 50px;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.lecheng-resource-unit {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  opacity: 0.78;
+}
+
+@media (min-width: 360px) {
+  .lecheng-resource-metric {
+    font-size: 54px;
+  }
+}
+
+.portal-card-art {
+  filter: drop-shadow(0 8px 12px oklch(0.28 0.03 185 / 0.12));
+}
+
+.bg-pink-promo {
+  background: linear-gradient(135deg, oklch(0.7 0.105 48) 0%, oklch(0.63 0.108 42) 100%);
+}
+
+.bg-lavender-card {
+  background: linear-gradient(135deg, oklch(0.6 0.078 235) 0%, oklch(0.53 0.08 238) 100%);
+}
+
+.card-healing {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 2px 10px oklch(0.4 0.02 245 / 0.05);
+}
+
+.bg-companion-hero {
+  background: linear-gradient(
+    180deg,
+    oklch(0.972 0.012 198) 0%,
+    oklch(0.962 0.016 196) 100%
+  );
+}
+
+.companion-sheet {
+  background-color: var(--background);
+  border-top: 1px solid oklch(1 0 0 / 0.9);
+  box-shadow: 0 -10px 28px -12px oklch(0.28 0.03 196 / 0.14);
+}
+
+.companion-list-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px -18px color-mix(in oklch, var(--ink) 25%, transparent);
+}
+
+.companion-namecard {
+  background-color: var(--teal-soft);
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: inset(0 round 18px 18px 0 0);
+}
+
+.companion-namecard-portrait {
+  transition: transform 500ms ease;
+}
+
+.companion-namecard-shade {
+  background: linear-gradient(90deg, var(--teal-soft) 0%, var(--teal-soft) 34%, color-mix(in oklch, var(--teal-soft) 88%, transparent) 43%, transparent 62%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .companion-namecard:hover .companion-namecard-portrait {
+    transform: scale(1.025);
+  }
+}
+
+/* Calm, high-contrast solid surfaces for senior-friendly legibility */
+.glass-pill {
+  background: oklch(1 0 0 / 0.2);
+  border: 1px solid oklch(1 0 0 / 0.34);
+}
+
+.glass-surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px oklch(0.4 0.02 245 / 0.06);
+}
+
+.glass-btn-primary {
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  box-shadow: 0 4px 12px oklch(0.5603 0.0953 199.45 / 0.16);
+}
+
+.glass-btn-dark {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.shadow-fab {
+  box-shadow: 0 6px 16px oklch(0.5603 0.0953 199.45 / 0.22);
+}
+
+.font-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scale the whole 375 × 812 prototype, including text and overlays, to fit. */
+@media (min-width: 640px) {
+  .phone-demo {
+    zoom: min(calc((100dvh - 32px) / 812px), calc((100vw - 32px) / 375px));
+  }
+}
+
+/* Editorial Lecheng experience: restrained scientific panels and printed photos. */
+.lecheng-experience {
+  background: var(--background);
+}
+.lecheng-video-shade {
+  background: linear-gradient(180deg, color-mix(in oklch, var(--ink) 16%, transparent) 0%, transparent 34%, color-mix(in oklch, var(--ink) 78%, transparent) 100%);
+}
+/* Viewfinder-style demo frame: no real footage is presented as official media. */
+.lecheng-demo-frame {
+  border: 1px dashed color-mix(in oklch, var(--primary-foreground) 38%, transparent);
+  border-radius: 10px;
+}
+.science-card {
+  background: var(--teal-dark);
+  border: 1px solid var(--primary);
+}
+.hospital-photo {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px -12px color-mix(in oklch, var(--ink) 22%, transparent);
+}
+/* Lecheng event center: printed-ticket cards with a quiet seat meter. */
+.event-feature {
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 28px -18px color-mix(in oklch, var(--ink) 28%, transparent);
+}
+.event-feature-shade {
+  background: linear-gradient(180deg, color-mix(in oklch, var(--ink) 10%, transparent) 0%, transparent 35%, color-mix(in oklch, var(--ink) 72%, transparent) 100%);
+}
+.event-seat-fill {
+  background: var(--primary);
+}
+.hospital-photo-back {
+  box-shadow: 0 4px 12px -8px color-mix(in oklch, var(--ink) 15%, transparent);
+}
+
+/* Editorial hospital detail: serene gallery framing without glass blur. */
+.editorial-aerial-shade {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--ink) 26%, transparent) 0%,
+    transparent 42%,
+    color-mix(in oklch, var(--ink) 45%, transparent) 100%
+  );
+}
+
+.editorial-gallery-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 24px -16px color-mix(in oklch, var(--ink) 18%, transparent);
+}
+
+/* Personal health dossier: sculptural twin, quiet information rails, paper archives. */
+.records-dossier { background: var(--card); }
+.health-stage { position: relative; isolation: isolate; }
+.health-avatar { overflow: visible; }
+.health-avatar-image { filter: drop-shadow(0 10px 12px color-mix(in oklch, var(--ink) 10%, transparent)); }
+.health-pedestal {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 118px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--primary) 32%, transparent);
+  background: color-mix(in oklch, var(--teal-soft) 68%, transparent);
+  pointer-events: none;
+}
+.health-pedestal::after {
+  content: "";
+  position: absolute;
+  inset: 3px 16px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--primary) 22%, transparent);
+}
+.health-entry {
+  --health-entry-accent: var(--primary);
+  position: relative;
+  min-height: 84px;
+  overflow: visible;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform .2s ease;
+}
+.health-entry-alert { --health-entry-accent: var(--destructive); }
+.health-entry-icon, .health-entry-arrow { color: var(--health-entry-accent); }
+.health-entry-topline { color: var(--ink); }
+.health-entry-value { color: var(--ink); }
+.health-entry-rule {
+  position: relative;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, color-mix(in oklch, var(--primary) 25%, transparent) 0 1px, transparent 1px 6px);
+}
+.health-entry-rule::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 1px;
+  background: var(--health-entry-accent);
+  content: "";
+}
+.health-entry:hover { transform: translateY(-2px); }
+.health-entry:disabled { opacity: 1; cursor: default; }
+.health-entry:disabled .health-entry-icon,
+.health-entry:disabled .health-entry-value { color: var(--health-entry-accent); }
+.medication-record-card {
+  border-color: color-mix(in oklch, var(--primary) 20%, var(--border));
+  background: linear-gradient(90deg, var(--primary) 0 3px, transparent 3px), linear-gradient(145deg, color-mix(in oklch, var(--teal-soft) 62%, var(--card)), var(--card));
+  box-shadow: 0 10px 24px -18px color-mix(in oklch, var(--ink) 32%, transparent);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.medication-record-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -18px color-mix(in oklch, var(--ink) 42%, transparent); }
+@keyframes health-dot-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--health-entry-accent) 4%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .health-entry, .medication-record-card { transition: none; } .health-entry:hover, .medication-record-card:hover { transform: none; } .health-entry-dot { animation: none; } }
+.health-connector { position: absolute; height: 1px; background: color-mix(in oklch, var(--primary) 55%, transparent); pointer-events: none; }
+.health-connector::after { content: ""; position: absolute; width: 6px; height: 6px; top: -2.5px; border-radius: 50%; background: var(--card); border: 1.5px solid var(--primary); }
+.health-connector-alert { background: color-mix(in oklch, var(--destructive) 65%, transparent); }
+.health-connector-alert::after { border-color: var(--destructive); background: var(--destructive); }
+.health-connector-lt { top: 44%; left: 70px; width: 26px; }
+.health-connector-lt::after { right: -2px; }
+.health-connector-rt { top: 25%; right: 70px; width: 26px; }
+.health-connector-rt::after { left: -2px; }
+.health-connector-lb { top: 58%; left: -4px; width: 30px; }
+.health-connector-lb::after { right: -2px; }
+.health-connector-rb { top: 62%; right: 70px; width: 26px; }
+.health-connector-rb::after { left: -2px; }
+.archive-folder { --folder-surface: var(--teal-soft); position: relative; padding-top: 14px; }
+.archive-folder-1 { --folder-surface: var(--lavender-soft); }
+.archive-folder-2 { --folder-surface: var(--warning-soft); }
+.archive-tab { position: absolute; top: 0; left: 0; width: 144px; height: 26px; padding: 3px 16px; border: 1px solid var(--border); border-bottom: 0; border-radius: 8px 15px 0 0; background: var(--folder-surface); color: var(--muted-foreground); }
+.archive-cover { border: 1px solid var(--border); background: var(--folder-surface); box-shadow: 0 4px 0 -1px var(--background), 0 5px 0 var(--border); }
+.archive-cover:hover { background: color-mix(in oklch, var(--folder-surface) 80%, var(--card)); }
+.archive-cover[aria-expanded="true"] { box-shadow: none; }
+
+/* Le Care home (Apple Health gradient direction) */
+.lc-home,
+.lc-tabbar {
+  --lc-text: #1c2630;
+  --lc-accent: #1aa3d9;
+  --lc-border: rgba(28, 38, 48, 0.06);
+  --lc-grad-sky: linear-gradient(145deg, #3aa8f0 0%, #6fd6e8 100%);
+  --lc-grad-indigo: linear-gradient(145deg, #5b63e6 0%, #b3a2f2 100%);
+  --lc-grad-mint: linear-gradient(135deg, #4fd1a5 0%, #3fb4d8 100%);
+  --lc-grad-mute: linear-gradient(145deg, #9aa6b2 0%, #c3ccd5 100%);
+  --lc-shadow: 0 8px 24px rgba(40, 90, 140, 0.12);
+}
+.lc-home {
+  background: #ffffff;
+  color: var(--lc-text);
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+}
+.lc-display {
+  font-family: "Inter", "Noto Sans SC", sans-serif;
+  }
+  .lc-wordmark {
+  font-family: "Urbanist", "Inter", sans-serif;
+  font-weight: 700;
+  color: #03a0ea;
+  letter-spacing: -0.02em;
+  }
+.lc-card {
+  color: #ffffff;
+  box-shadow: var(--lc-shadow);
+  transition: box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.lc-card:hover {
+  box-shadow: 0 18px 40px rgba(40, 90, 140, 0.2);
+}
+.lc-sheen {
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: skewX(-18deg);
+}
+.lc-orb {
+  animation: lc-orb-drift 9s ease-in-out infinite alternate;
+}
+.lc-orb-slow {
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+@keyframes lc-orb-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-14px, 10px, 0) scale(1.12); }
+}
+.lc-cover {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lc-card:hover .lc-cover {
+  transform: scale(1.06);
+}
+.lc-arrow {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lc-card:hover .lc-arrow {
+  transform: translateX(4px);
+}
+.lc-heartbeat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lc-heartbeat 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes lc-heartbeat {
+  0%, 60%, 100% { transform: scale(1); }
+  12% { transform: scale(1.14); }
+  24% { transform: scale(0.98); }
+  36% { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-orb, .lc-heartbeat { animation: none; }
+  .lc-sheen { display: none; }
+  .lc-card, .lc-arrow, .lc-cover { transition: none; }
+  .lc-card:hover .lc-cover { transform: none; }
+}
